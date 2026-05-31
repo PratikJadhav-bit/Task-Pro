@@ -1,0 +1,375 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef4ff;
+  --text: #182033;
+  --muted: #68738a;
+  --line: #dce3ef;
+  --primary: #1f7a8c;
+  --primary-strong: #155e70;
+  --success: #2f8f5b;
+  --warning: #b56a18;
+  --danger: #c64242;
+  --shadow: 0 22px 60px rgba(30, 45, 75, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    linear-gradient(135deg, rgba(31, 122, 140, 0.14), transparent 38%),
+    linear-gradient(315deg, rgba(224, 122, 95, 0.16), transparent 40%),
+    var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.workspace {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 32px;
+  backdrop-filter: blur(18px);
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary-strong);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 680px;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 4.3rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.date-pill {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+  background: var(--surface);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 32px 0 20px;
+}
+
+.summary-card {
+  min-height: 104px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 18px;
+}
+
+.summary-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.summary-card strong {
+  display: block;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr 150px 132px;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.task-form input,
+.task-form select {
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+.task-form input {
+  padding: 0 16px;
+}
+
+.task-form select {
+  padding: 0 12px;
+}
+
+.task-form input:focus,
+.task-form select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(31, 122, 140, 0.13);
+}
+
+.task-form button,
+.clear-button,
+.filter-button,
+.delete-button {
+  border: 0;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.task-form button {
+  min-height: 52px;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.task-form button:hover {
+  background: var(--primary-strong);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.filter-button,
+.clear-button {
+  min-height: 40px;
+  padding: 0 14px;
+  background: #e9eef6;
+  color: var(--text);
+}
+
+.filter-button.is-active {
+  background: var(--text);
+  color: #ffffff;
+}
+
+.clear-button {
+  margin-left: auto;
+  color: var(--danger);
+}
+
+.clear-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.task-panel {
+  position: relative;
+  min-height: 210px;
+}
+
+.task-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 12px;
+}
+
+.task-item.is-completed {
+  background: #f7f9fc;
+}
+
+.task-check {
+  display: grid;
+  place-items: center;
+}
+
+.task-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.task-check span {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #9eabc0;
+  border-radius: 50%;
+}
+
+.task-check input:checked + span {
+  border-color: var(--success);
+  background:
+    linear-gradient(135deg, transparent 45%, #ffffff 46% 55%, transparent 56%),
+    var(--success);
+}
+
+.task-title {
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+
+.task-item.is-completed .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.priority-badge {
+  min-width: 76px;
+  border-radius: 999px;
+  padding: 7px 10px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.priority-high {
+  background: #fff0e6;
+  color: var(--warning);
+}
+
+.priority-normal {
+  background: var(--surface-soft);
+  color: var(--primary-strong);
+}
+
+.priority-low {
+  background: #eef8f2;
+  color: var(--success);
+}
+
+.delete-button {
+  min-height: 38px;
+  padding: 0 12px;
+  background: #f7e8e8;
+  color: var(--danger);
+}
+
+.empty-state {
+  display: none;
+  border: 1px dashed #b8c3d4;
+  border-radius: 8px;
+  padding: 42px 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.empty-state.is-visible {
+  display: block;
+}
+
+.empty-state h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 20px, 640px);
+    padding: 20px 0;
+  }
+
+  .workspace {
+    padding: 20px;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .summary-grid,
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .clear-button {
+    margin-left: 0;
+  }
+
+  .task-item {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .priority-badge,
+  .delete-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

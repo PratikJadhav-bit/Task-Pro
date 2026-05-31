@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Task Pro is a simple browser-based task manager for planning and tracking daily work.">
+  <title>Task Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace" aria-label="Task Pro workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Task Pro</p>
+          <h1>Plan today with less friction.</h1>
+        </div>
+        <div class="date-pill" id="todayLabel" aria-label="Today"></div>
+      </header>
+
+      <section class="summary-grid" aria-label="Task summary">
+        <article class="summary-card">
+          <span class="summary-label">Total</span>
+          <strong id="totalCount">0</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Active</span>
+          <strong id="activeCount">0</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Done</span>
+          <strong id="doneCount">0</strong>
+        </article>
+      </section>
+
+      <form class="task-form" id="taskForm" autocomplete="off">
+        <label class="sr-only" for="taskInput">Task name</label>
+        <input id="taskInput" name="task" type="text" maxlength="90" placeholder="Add a task, meeting, or reminder" required>
+
+        <label class="sr-only" for="priorityInput">Priority</label>
+        <select id="priorityInput" name="priority" aria-label="Priority">
+          <option value="normal">Normal</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="toolbar" aria-label="Task filters">
+        <button class="filter-button is-active" type="button" data-filter="all">All</button>
+        <button class="filter-button" type="button" data-filter="active">Active</button>
+        <button class="filter-button" type="button" data-filter="completed">Done</button>
+        <button class="clear-button" type="button" id="clearCompleted">Clear Done</button>
+      </div>
+
+      <section class="task-panel" aria-live="polite">
+        <ul class="task-list" id="taskList"></ul>
+        <div class="empty-state" id="emptyState">
+          <h2>No tasks yet</h2>
+          <p>Add your first task and keep the day moving.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <template id="taskTemplate">
+    <li class="task-item">
+      <label class="task-check">
+        <input type="checkbox">
+        <span></span>
+      </label>
+      <div class="task-copy">
+        <p class="task-title"></p>
+        <span class="task-meta"></span>
+      </div>
+      <span class="priority-badge"></span>
+      <button class="delete-button" type="button" aria-label="Delete task">Delete</button>
+    </li>
+  </template>
+
+  <script src="index.js"></script>
+</body>
+</html>
